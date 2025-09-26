@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>目押しゲーム</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>目押しゲーム</h1>
+        
+        <!-- 参加者登録画面 -->
+        <div id="registration-screen" class="screen active">
+            <h2>参加者登録</h2>
+            <div class="input-group">
+                <input type="text" id="participant-name" placeholder="名前を入力" maxlength="20">
+                <button id="add-participant-btn" class="btn btn-primary">参加者を追加</button>
+            </div>
+            <div id="participant-list" class="participant-list">
+                <h3>参加者一覧</h3>
+                <ul id="participants"></ul>
+            </div>
+            <button id="start-game-btn" class="btn btn-success" disabled>ゲーム開始</button>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div id="game-screen" class="screen">
+            <h2 id="current-player-name"></h2>
+            <div class="target-time-display">
+                <p>目標時間</p>
+                <div id="target-time" class="time-value"></div>
+            </div>
+            <div class="timer-display">
+                <p>経過時間</p>
+                <div id="current-time" class="time-value">0.0</div>
+            </div>
+            <button id="start-timer-btn" class="btn btn-primary btn-large">スタート</button>
+            <button id="stop-timer-btn" class="btn btn-danger btn-large" style="display: none;">ストップ</button>
+        </div>
+
+        <!-- 結果画面 -->
+        <div id="result-screen" class="screen">
+            <h2>測定完了</h2>
+            <div class="result-container">
+                <div class="result-item">
+                    <p>プレイヤー</p>
+                    <div id="result-player-name" class="result-value"></div>
+                </div>
+                <div class="result-simple">
+                    <p>記録されました</p>
+                    <p class="result-hint">全員のプレイが終了後に結果を発表します</p>
+                </div>
+            </div>
+            <button id="next-player-btn" class="btn btn-primary">次のプレイヤー</button>
+        </div>
+
+        <!-- ランキング画面 -->
+        <div id="ranking-screen" class="screen">
+            <h2>最終ランキング</h2>
+            <div id="ranking-container" class="ranking-container">
+                <table class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>順位</th>
+                            <th>名前</th>
+                            <th>目標時間</th>
+                            <th>実際の時間</th>
+                            <th>差分</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ranking-tbody"></tbody>
+                </table>
+            </div>
+            <button id="restart-btn" class="btn btn-success">新しいゲームを開始</button>
+        </div>
+    </div>
+
+    <script src="js/participants.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
